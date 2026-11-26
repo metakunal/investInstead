@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import {
+  calculateCAGR,
+  calculateFutureValue,
+  calculateOpportunityCost,
+} from "../src/shared/finance";
+
+describe("finance calculations", () => {
+  it("calculates CAGR accurately", () => {
+    const cagr = calculateCAGR(100, 200, 5);
+    expect(cagr).toBeCloseTo(0.148698, 4);
+  });
+
+  it("calculates compounded future value accurately", () => {
+    const fv = calculateFutureValue(100, 0.1, 10);
+    expect(fv).toBeCloseTo(259.374, 2);
+  });
+
+  it("computes fractional shares, historical anchor, and future projections", () => {
+    const res = calculateOpportunityCost({
+      price: 150,
+      matchedVia: "brand",
+      stock: {
+        ticker: "AAPL",
+        companyName: "Apple Inc.",
+        currentPrice: 200,
+        currency: "USD",
+        price5YearsAgo: 100,
+        cagr5Year: calculateCAGR(100, 200, 5), // ~14.87%
+        fetchedAt: Date.now(),
+      },
+    });
+
+    expect(res.fractionalShares).toBeCloseTo(0.75, 4);
+    expect(res.historicalAnchor5Y).toBeCloseTo(300, 2);
+    expect(res.historicalGainPct).toBeCloseTo(100, 2);
+    expect(res.projectionRateAdjusted).toBe(false);
+    expect(res.future5Y).toBeCloseTo(300, 1);
+    expect(res.future10Y).toBeCloseTo(600, 1);
+  });
+
+  it("applies 7% conservative floor when 5-year historical CAGR is negative", () => {
+    const res = calculateOpportunityCost({
+      price: 100,
+      matchedVia: "brand",
+      stock: {
+        ticker: "NKE",
+        companyName: "NIKE, Inc.",
+        currentPrice: 80,
+        currency: "USD",
+        price5YearsAgo: 120,
+        cagr5Year: calculateCAGR(120, 80, 5),
+        fetchedAt: Date.now(),
+      },
+    });
+
+    expect(res.historicalAnchor5Y).toBeCloseTo(66.67, 1);
+    expect(res.projectionRate).toBe(0.07);
+    expect(res.projectionRateAdjusted).toBe(true);
+    expect(res.future10Y).toBeCloseTo(196.715, 1);
+  });
+
+  it("caps extreme hypergrowth CAGR at 28% for realistic 10-year projections", () => {
+    const res = calculateOpportunityCost({
+      price: 100,
+      matchedVia: "brand",
+      stock: {
+        ticker: "NVDA",
+        companyName: "NVIDIA Corporation",
+        currentPrice: 140,
+        currency: "USD",
+        price5YearsAgo: 10,
+        cagr5Year: calculateCAGR(10, 140, 5), // ~69.5%
+        fetchedAt: Date.now(),
+      },
+    });
+
+    expect(res.projectionRate).toBe(0.28);
+    expect(res.projectionRateAdjusted).toBe(true);
+    expect(res.future10Y).toBeCloseTo(calculateFutureValue(100, 0.28, 10), 2);
+  });
+});
