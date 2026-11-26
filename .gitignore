@@ -26,3 +26,12 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Impeccable (commit PRODUCT.md, DESIGN.md, .impeccable/config.json, surfaces/, design.json, live/config.json, critique/ignore.md)
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/live/sessions/
+.impeccable/critique/*
+!.impeccable/critique/ignore.md
