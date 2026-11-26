@@ -109,6 +109,7 @@ export const App: React.FC = () => {
     (sum, item) => sum + item.projected10Y,
     0,
   );
+  const summaryCurrency = items[0]?.currency || "USD";
   const multiplier = totalSaved > 0 ? totalProjected10Y / totalSaved : 0;
 
   return (
@@ -163,7 +164,7 @@ export const App: React.FC = () => {
 
           <div className="mt-2 flex items-baseline justify-between">
             <span className="text-2xl font-extrabold tracking-tight text-white">
-              {formatCurrency(totalSaved)}
+              {formatCurrency(totalSaved, summaryCurrency)}
             </span>
             {multiplier > 0 && (
               <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
@@ -178,7 +179,7 @@ export const App: React.FC = () => {
               10-Year Projected Portfolio
             </span>
             <span className="font-bold text-emerald-400">
-              {formatCurrency(totalProjected10Y)}
+              {formatCurrency(totalProjected10Y, summaryCurrency)}
             </span>
           </div>
         </div>

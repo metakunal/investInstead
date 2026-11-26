@@ -19,6 +19,8 @@ describe("finance calculations", () => {
   it("computes fractional shares, historical anchor, and future projections", () => {
     const res = calculateOpportunityCost({
       price: 150,
+      productCurrency: "USD",
+      fxRateToProductCurrency: 1,
       matchedVia: "brand",
       stock: {
         ticker: "AAPL",
@@ -37,6 +39,29 @@ describe("finance calculations", () => {
     expect(res.projectionRateAdjusted).toBe(false);
     expect(res.future5Y).toBeCloseTo(300, 1);
     expect(res.future10Y).toBeCloseTo(600, 1);
+  });
+
+  it("converts INR product price accurately against USD stock quote", () => {
+    const res = calculateOpportunityCost({
+      price: 86000, // ₹86,000
+      productCurrency: "INR",
+      fxRateToProductCurrency: 86, // 1 USD = 86 INR => ₹86,000 = $1,000 USD
+      matchedVia: "brand",
+      stock: {
+        ticker: "AAPL",
+        companyName: "Apple Inc.",
+        currentPrice: 200, // $200 USD => $1,000 buys 5.0 shares
+        currency: "USD",
+        price5YearsAgo: 100,
+        cagr5Year: calculateCAGR(100, 200, 5),
+        fetchedAt: Date.now(),
+      },
+    });
+
+    expect(res.currency).toBe("INR");
+    expect(res.currentSharePrice).toBeCloseTo(17200, 2); // ₹17,200/share
+    expect(res.fractionalShares).toBeCloseTo(5.0, 4);
+    expect(res.historicalAnchor5Y).toBeCloseTo(172000, 0);
   });
 
   it("applies 7% conservative floor when 5-year historical CAGR is negative", () => {

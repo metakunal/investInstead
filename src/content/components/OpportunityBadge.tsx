@@ -30,6 +30,13 @@ const MATCH_SOURCE_LABEL: Record<OpportunityCalculation["matchedVia"], string> =
   index: "S&P 500 Benchmark",
 };
 
+interface CardCoords {
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+}
+
 export const OpportunityBadge: React.FC<OpportunityBadgeProps> = ({
   product,
   calculation,
@@ -39,10 +46,46 @@ export const OpportunityBadge: React.FC<OpportunityBadgeProps> = ({
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [cardCoords, setCardCoords] = useState<CardCoords>({
+    bottom: 24,
+    right: 24,
+  });
   const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const updateCardPosition = () => {
+    if (floating || !buttonRef.current) {
+      setCardCoords({ bottom: 64, right: 20 });
+      return;
+    }
+
+    const rect = buttonRef.current.getBoundingClientRect();
+    const cardWidth = 340;
+    const cardHeight = 380;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    const coords: CardCoords = {};
+    // Open below button if there's enough space; otherwise open above or clamp
+    if (rect.bottom + 8 + cardHeight <= vh) {
+      coords.top = rect.bottom + 8;
+    } else if (rect.top - 8 - cardHeight >= 0) {
+      coords.bottom = vh - rect.top + 8;
+    } else {
+      coords.bottom = 16;
+    }
+
+    // Align left edge to button, clamped inside viewport
+    const idealLeft = Math.max(12, Math.min(rect.left, vw - cardWidth - 12));
+    coords.left = idealLeft;
+
+    setCardCoords(coords);
+  };
 
   useEffect(() => {
     if (!open) return;
+
+    updateCardPosition();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -53,14 +96,19 @@ export const OpportunityBadge: React.FC<OpportunityBadgeProps> = ({
         setOpen(false);
       }
     };
+    const handleReposition = () => updateCardPosition();
 
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("scroll", handleReposition, true);
+    window.addEventListener("resize", handleReposition);
     document.addEventListener("mousedown", handleDocClick);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("scroll", handleReposition, true);
+      window.removeEventListener("resize", handleReposition);
       document.removeEventListener("mousedown", handleDocClick);
     };
-  }, [open]);
+  }, [open, floating]);
 
   const handleSave = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -104,6 +152,7 @@ export const OpportunityBadge: React.FC<OpportunityBadgeProps> = ({
       }
     >
       <button
+        ref={buttonRef}
         type="button"
         onClick={(e) => {
           e.preventDefault();
@@ -132,11 +181,14 @@ export const OpportunityBadge: React.FC<OpportunityBadgeProps> = ({
       {open && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`w-[340px] rounded-2xl border border-slate-700/80 bg-slate-950 p-4 text-slate-100 shadow-2xl ring-1 ring-black/60 ${
-            floating
-              ? "absolute bottom-11 right-0"
-              : "fixed bottom-6 right-6 z-[2147483647] sm:absolute sm:bottom-auto sm:top-full sm:left-0 sm:right-auto sm:mt-2"
-          }`}
+          style={{
+            position: "fixed",
+            top: cardCoords.top,
+            bottom: cardCoords.bottom,
+            left: cardCoords.left,
+            right: cardCoords.right,
+          }}
+          className="z-[2147483647] w-[340px] max-w-[calc(100vw-24px)] rounded-2xl border border-slate-700/80 bg-slate-950 p-4 text-slate-100 shadow-2xl ring-1 ring-black/60"
         >
           {/* Header */}
           <div className="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">

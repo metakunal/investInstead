@@ -10,7 +10,7 @@ import {
 } from "../shared/storage";
 import { resolveTicker } from "../shared/tickers";
 import { ExtensionMessage, ExtensionResponse } from "../shared/types";
-import { getStockQuoteData } from "./yahooFinance";
+import { getExchangeRate, getStockQuoteData } from "./yahooFinance";
 
 const browser = getBrowserApi();
 
@@ -34,8 +34,12 @@ async function handleMessage(
         });
 
         const stock = await getStockQuoteData(match.ticker, match.companyName);
+        const fxRate = await getExchangeRate(stock.currency, product.currency);
+
         const calculation = calculateOpportunityCost({
           price: product.price,
+          productCurrency: product.currency,
+          fxRateToProductCurrency: fxRate,
           stock,
           matchedVia: match.matchedVia,
         });

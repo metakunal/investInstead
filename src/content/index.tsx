@@ -15,7 +15,9 @@ const HOST_ATTR = "data-wwd-host";
 let activeRoot: Root | null = null;
 let activeHost: HTMLElement | null = null;
 let lastSignature = "";
+let lastUrl = window.location.href;
 let debounceTimer: number | null = null;
+let scanInFlight = false;
 
 function cleanupExisting() {
   if (activeRoot) {
@@ -53,87 +55,94 @@ async function saveToPiggyBank(
 }
 
 async function scanAndMount() {
-  const parsed = parseProductFromDocument(document, window.location.href);
-  if (!parsed) {
-    if (lastSignature !== "") {
+  if (scanInFlight) return;
+  scanInFlight = true;
+
+  try {
+    const parsed = parseProductFromDocument(document, window.location.href);
+    if (!parsed) {
+      if (lastSignature !== "") {
+        cleanupExisting();
+        lastSignature = "";
+      }
+      return;
+    }
+
+    const signature = `${parsed.product.url}::${parsed.product.price}::${parsed.product.currency}::${parsed.product.brand || ""}`;
+    if (signature === lastSignature && activeHost && document.contains(activeHost)) {
+      return;
+    }
+
+    const browser = getBrowserApi();
+    let response: ExtensionResponse<OpportunityCalculation | null>;
+    try {
+      response = (await browser.runtime.sendMessage({
+        type: "GET_OPPORTUNITY_COST",
+        payload: parsed.product,
+      })) as ExtensionResponse<OpportunityCalculation | null>;
+    } catch {
+      return;
+    }
+
+    if (!response?.ok || !response.data) {
       cleanupExisting();
       lastSignature = "";
+      return;
     }
-    return;
-  }
 
-  const signature = `${parsed.product.url}::${parsed.product.price}::${parsed.product.brand || ""}`;
-  if (signature === lastSignature && activeHost && document.contains(activeHost)) {
-    return;
-  }
-
-  const browser = getBrowserApi();
-  let response: ExtensionResponse<OpportunityCalculation | null>;
-  try {
-    response = (await browser.runtime.sendMessage({
-      type: "GET_OPPORTUNITY_COST",
-      payload: parsed.product,
-    })) as ExtensionResponse<OpportunityCalculation | null>;
-  } catch {
-    return;
-  }
-
-  if (!response?.ok || !response.data) {
     cleanupExisting();
-    lastSignature = "";
-    return;
+    lastSignature = signature;
+
+    const host = document.createElement("span");
+    host.setAttribute(HOST_ATTR, "true");
+    host.style.display = parsed.anchorElement ? "inline-flex" : "block";
+    host.style.verticalAlign = "middle";
+
+    const shadow = host.attachShadow({ mode: "open" });
+
+    const styleEl = document.createElement("style");
+    styleEl.textContent = contentCss;
+    shadow.appendChild(styleEl);
+
+    const mountNode = document.createElement("div");
+    shadow.appendChild(mountNode);
+
+    if (parsed.anchorElement && parsed.anchorElement.parentNode) {
+      parsed.anchorElement.insertAdjacentElement("afterend", host);
+    } else {
+      document.body.appendChild(host);
+    }
+
+    activeHost = host;
+    activeRoot = createRoot(mountNode);
+    activeRoot.render(
+      <React.StrictMode>
+        <OpportunityBadge
+          product={parsed.product}
+          calculation={response.data}
+          floating={!parsed.anchorElement}
+          onSaveToPiggyBank={saveToPiggyBank}
+        />
+      </React.StrictMode>,
+    );
+  } finally {
+    scanInFlight = false;
   }
-
-  cleanupExisting();
-  lastSignature = signature;
-
-  const host = document.createElement("span");
-  host.setAttribute(HOST_ATTR, "true");
-  host.style.display = parsed.anchorElement ? "inline-flex" : "block";
-  host.style.verticalAlign = "middle";
-
-  const shadow = host.attachShadow({ mode: "open" });
-
-  const styleEl = document.createElement("style");
-  styleEl.textContent = contentCss;
-  shadow.appendChild(styleEl);
-
-  const mountNode = document.createElement("div");
-  shadow.appendChild(mountNode);
-
-  if (parsed.anchorElement && parsed.anchorElement.parentNode) {
-    parsed.anchorElement.insertAdjacentElement("afterend", host);
-  } else {
-    document.body.appendChild(host);
-  }
-
-  activeHost = host;
-  activeRoot = createRoot(mountNode);
-  activeRoot.render(
-    <React.StrictMode>
-      <OpportunityBadge
-        product={parsed.product}
-        calculation={response.data}
-        floating={!parsed.anchorElement}
-        onSaveToPiggyBank={saveToPiggyBank}
-      />
-    </React.StrictMode>,
-  );
 }
 
-function scheduleScan() {
+function scheduleScan(delayMs = 450) {
   if (debounceTimer !== null) {
     window.clearTimeout(debounceTimer);
   }
   debounceTimer = window.setTimeout(() => {
     void scanAndMount();
-  }, 500);
+  }, delayMs);
 }
 
 // Initial scan
-scheduleScan();
+scheduleScan(250);
 
-// Watch for variant updates (e.g. Amazon/Apple color or size changes) and SPA navigations
+// Watch for variant updates (e.g. Amazon/Apple/Nike size or color changes) and SPA navigations
 const observer = new MutationObserver((mutations) => {
   const isOwnMutation = mutations.every(
     (m) =>
@@ -152,4 +161,12 @@ if (document.body) {
   });
 }
 
-window.addEventListener("popstate", scheduleScan);
+// Detect SPA pushState/replaceState URL transitions (e.g. Next.js on Nike.com)
+window.setInterval(() => {
+  if (window.location.href !== lastUrl) {
+    lastUrl = window.location.href;
+    scheduleScan(300);
+  }
+}, 800);
+
+window.addEventListener("popstate", () => scheduleScan(300));

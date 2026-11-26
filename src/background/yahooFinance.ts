@@ -26,7 +26,7 @@ interface YahooChartResponse {
  */
 const OFFLINE_BASELINE_QUOTES: Record<
   string,
-  { price: number; price5Y: number; companyName: string }
+  { price: number; price5Y: number; companyName: string; currency?: string }
 > = {
   VOO: { price: 545, price5Y: 325, companyName: "Vanguard S&P 500 ETF" },
   AMZN: { price: 210, price5Y: 155, companyName: "Amazon.com, Inc." },
@@ -39,6 +39,18 @@ const OFFLINE_BASELINE_QUOTES: Record<
   WMT: { price: 90, price5Y: 50, companyName: "Walmart Inc." },
   TGT: { price: 135, price5Y: 175, companyName: "Target Corporation" },
   COST: { price: 960, price5Y: 380, companyName: "Costco Wholesale" },
+};
+
+const OFFLINE_USD_FX_RATES: Record<string, number> = {
+  USD: 1,
+  INR: 86.0,
+  GBP: 0.79,
+  EUR: 0.94,
+  CAD: 1.40,
+  AUD: 1.54,
+  JPY: 154.0,
+  AED: 3.67,
+  SGD: 1.34,
 };
 
 export function parseYahooChartResponse(
@@ -91,7 +103,7 @@ export function parseYahooChartResponse(
     ticker: (meta.symbol || fallbackTicker).toUpperCase(),
     companyName: meta.shortName || meta.longName || fallbackCompanyName,
     currentPrice,
-    currency: meta.currency || "USD",
+    currency: (meta.currency || "USD").toUpperCase(),
     price5YearsAgo,
     cagr5Year,
     fetchedAt: Date.now(),
@@ -109,7 +121,7 @@ function buildFallbackQuote(
     ticker: upper,
     companyName: companyName || baseline.companyName,
     currentPrice: baseline.price,
-    currency: "USD",
+    currency: baseline.currency || (upper.endsWith(".NS") ? "INR" : "USD"),
     price5YearsAgo: baseline.price5Y,
     cagr5Year: calculateCAGR(baseline.price5Y, baseline.price, 5),
     fetchedAt: Date.now(),
@@ -117,13 +129,17 @@ function buildFallbackQuote(
   };
 }
 
-async function fetchFromYahooEndpoints(ticker: string): Promise<YahooChartResponse> {
+async function fetchFromYahooEndpoints(
+  ticker: string,
+  range = "5y",
+  interval = "1mo",
+): Promise<YahooChartResponse> {
   const encoded = encodeURIComponent(ticker);
   const hosts = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"];
 
   let lastError: unknown;
   for (const host of hosts) {
-    const url = `https://${host}/v8/finance/chart/${encoded}?range=5y&interval=1mo`;
+    const url = `https://${host}/v8/finance/chart/${encoded}?range=${range}&interval=${interval}`;
     try {
       const response = await fetch(url, {
         method: "GET",
@@ -150,7 +166,7 @@ export async function getStockQuoteData(
   if (cached) return cached;
 
   try {
-    const raw = await fetchFromYahooEndpoints(ticker);
+    const raw = await fetchFromYahooEndpoints(ticker, "5y", "1mo");
     const parsed = parseYahooChartResponse(raw, ticker, companyName);
     if (parsed) {
       await setCachedStock(parsed);
@@ -161,4 +177,40 @@ export async function getStockQuoteData(
   }
 
   return buildFallbackQuote(ticker, companyName);
+}
+
+/**
+ * Fetches FX multiplier to convert 1 unit of `fromCurrency` into `toCurrency`.
+ */
+export async function getExchangeRate(
+  fromCurrency: string,
+  toCurrency: string,
+): Promise<number> {
+  const from = fromCurrency.toUpperCase();
+  const to = toCurrency.toUpperCase();
+  if (from === to) return 1;
+
+  const pairSymbol = `${from}${to}=X`;
+  const cached = await getCachedStock(pairSymbol);
+  if (cached && cached.currentPrice > 0) {
+    return cached.currentPrice;
+  }
+
+  try {
+    const raw = await fetchFromYahooEndpoints(pairSymbol, "1d", "1d");
+    const parsed = parseYahooChartResponse(raw, pairSymbol, pairSymbol);
+    if (parsed && parsed.currentPrice > 0) {
+      await setCachedStock(parsed);
+      return parsed.currentPrice;
+    }
+  } catch {
+    // Fallback to offline cross-rate via USD
+  }
+
+  const fromPerUsd = OFFLINE_USD_FX_RATES[from];
+  const toPerUsd = OFFLINE_USD_FX_RATES[to];
+  if (fromPerUsd && toPerUsd) {
+    return toPerUsd / fromPerUsd;
+  }
+  return 1;
 }

@@ -41,6 +41,14 @@ describe("resolveTicker", () => {
     });
     expect(res.ticker).toBe("AMZN");
     expect(res.matchedVia).toBe("retailer");
+
+    const amazonIn = resolveTicker({
+      brand: "Local Seller",
+      title: "Stainless Steel Bottle",
+      retailerDomain: "www.amazon.in",
+    });
+    expect(amazonIn.ticker).toBe("AMZN");
+    expect(amazonIn.matchedVia).toBe("retailer");
   });
 
   it("falls back to S&P 500 index ETF when neither brand nor retailer is public", () => {

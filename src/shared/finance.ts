@@ -28,20 +28,37 @@ export function calculateFutureValue(
 /**
  * Computes fractional shares, 5-year historical "what if" anchor,
  * and normalized 5-year / 10-year future compounding projections.
+ *
+ * `fxRateToProductCurrency` converts 1 unit of `stock.currency` into `productCurrency`.
+ * Example: if product is INR and stock is USD, fxRateToProductCurrency ≈ 92.5.
  */
 export function calculateOpportunityCost(params: {
   price: number;
+  productCurrency?: string;
+  fxRateToProductCurrency?: number;
   stock: StockQuoteData;
   matchedVia: TickerMatchSource;
 }): OpportunityCalculation {
-  const { price, stock, matchedVia } = params;
-  const currentSharePrice = stock.currentPrice > 0 ? stock.currentPrice : 1;
-  const fractionalShares = price / currentSharePrice;
+  const {
+    price,
+    productCurrency,
+    fxRateToProductCurrency = 1,
+    stock,
+    matchedVia,
+  } = params;
+
+  const displayCurrency = (productCurrency || stock.currency || "USD").toUpperCase();
+  const safeFx =
+    fxRateToProductCurrency > 0 && Number.isFinite(fxRateToProductCurrency)
+      ? fxRateToProductCurrency
+      : 1;
+
+  const rawStockPrice = stock.currentPrice > 0 ? stock.currentPrice : 1;
+  const sharePriceInDisplayCurrency = rawStockPrice * safeFx;
+  const fractionalShares = price / sharePriceInDisplayCurrency;
 
   const historicalMultiplier =
-    stock.price5YearsAgo > 0
-      ? currentSharePrice / stock.price5YearsAgo
-      : 1;
+    stock.price5YearsAgo > 0 ? rawStockPrice / stock.price5YearsAgo : 1;
   const historicalAnchor5Y = price * historicalMultiplier;
   const historicalGainPct = (historicalMultiplier - 1) * 100;
 
@@ -59,11 +76,11 @@ export function calculateOpportunityCost(params: {
 
   return {
     price,
-    currency: stock.currency || "USD",
+    currency: displayCurrency,
     ticker: stock.ticker,
     companyName: stock.companyName,
     matchedVia,
-    currentSharePrice,
+    currentSharePrice: sharePriceInDisplayCurrency,
     fractionalShares,
     historicalAnchor5Y,
     historicalGainPct,
@@ -77,14 +94,16 @@ export function calculateOpportunityCost(params: {
 }
 
 export function formatCurrency(amount: number, currency = "USD"): string {
+  const locale = currency === "INR" ? "en-IN" : "en-US";
   try {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat(locale, {
       style: "currency",
       currency,
       maximumFractionDigits: amount >= 1000 ? 0 : 2,
     }).format(amount);
   } catch {
-    return `$${amount.toFixed(amount >= 1000 ? 0 : 2)}`;
+    const sym = currency === "INR" ? "₹" : "$";
+    return `${sym}${amount.toFixed(amount >= 1000 ? 0 : 2)}`;
   }
 }
 

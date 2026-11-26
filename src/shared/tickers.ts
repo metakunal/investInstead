@@ -15,10 +15,17 @@ const RETAILER_DOMAIN_MAP: Record<string, TickerEntry> = {
   "amazon.co.uk": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
   "amazon.ca": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
   "amazon.de": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
+  "amazon.fr": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
+  "amazon.it": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
+  "amazon.es": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
   "amazon.in": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
   "amazon.co.jp": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
+  "amazon.com.au": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
+  "amazon.ae": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
+  "amazon.sg": { ticker: "AMZN", companyName: "Amazon.com, Inc." },
   "apple.com": { ticker: "AAPL", companyName: "Apple Inc." },
   "walmart.com": { ticker: "WMT", companyName: "Walmart Inc." },
+  "flipkart.com": { ticker: "WMT", companyName: "Walmart Inc. (Flipkart parent)" },
   "target.com": { ticker: "TGT", companyName: "Target Corporation" },
   "bestbuy.com": { ticker: "BBY", companyName: "Best Buy Co., Inc." },
   "costco.com": { ticker: "COST", companyName: "Costco Wholesale" },
@@ -27,6 +34,9 @@ const RETAILER_DOMAIN_MAP: Record<string, TickerEntry> = {
   "ebay.com": { ticker: "EBAY", companyName: "eBay Inc." },
   "etsy.com": { ticker: "ETSY", companyName: "Etsy, Inc." },
   "nike.com": { ticker: "NKE", companyName: "NIKE, Inc." },
+  "nike.in": { ticker: "NKE", companyName: "NIKE, Inc." },
+  "adidas.com": { ticker: "ADDYY", companyName: "adidas AG" },
+  "adidas.co.in": { ticker: "ADDYY", companyName: "adidas AG" },
   "lululemon.com": { ticker: "LULU", companyName: "lululemon athletica" },
   "microsoft.com": { ticker: "MSFT", companyName: "Microsoft Corporation" },
   "store.google.com": { ticker: "GOOGL", companyName: "Alphabet Inc." },
@@ -34,6 +44,7 @@ const RETAILER_DOMAIN_MAP: Record<string, TickerEntry> = {
   "hp.com": { ticker: "HPQ", companyName: "HP Inc." },
   "sony.com": { ticker: "SONY", companyName: "Sony Group Corporation" },
   "electronics.sony.com": { ticker: "SONY", companyName: "Sony Group Corporation" },
+  "shopatsc.com": { ticker: "SONY", companyName: "Sony Group Corporation" },
   "ulta.com": { ticker: "ULTA", companyName: "Ulta Beauty, Inc." },
   "chewy.com": { ticker: "CHWY", companyName: "Chewy, Inc." },
   "wayfair.com": { ticker: "W", companyName: "Wayfair Inc." },
@@ -48,6 +59,13 @@ const RETAILER_DOMAIN_MAP: Record<string, TickerEntry> = {
   "samsung.com": { ticker: "SSNLF", companyName: "Samsung Electronics" },
   "starbucks.com": { ticker: "SBUX", companyName: "Starbucks Corporation" },
   "shopify.com": { ticker: "SHOP", companyName: "Shopify Inc." },
+  "nykaa.com": { ticker: "NYKAA.NS", companyName: "FSN E-Commerce (Nykaa)" },
+  "croma.com": { ticker: "TRENT.NS", companyName: "Trent Limited (Tata)" },
+  "tatacliq.com": { ticker: "TRENT.NS", companyName: "Trent Limited (Tata)" },
+  "reliancedigital.in": { ticker: "RELIANCE.NS", companyName: "Reliance Industries" },
+  "ajio.com": { ticker: "RELIANCE.NS", companyName: "Reliance Industries" },
+  "jiomart.com": { ticker: "RELIANCE.NS", companyName: "Reliance Industries" },
+  "myntra.com": { ticker: "WMT", companyName: "Walmart Inc. (Flipkart/Myntra)" },
 };
 
 const BRAND_KEYWORD_MAP: Array<[string, TickerEntry]> = [
@@ -116,7 +134,6 @@ const BRAND_KEYWORD_MAP: Array<[string, TickerEntry]> = [
   ["ninjakitchen", { ticker: "SN", companyName: "SharkNinja, Inc." }],
   ["shark", { ticker: "SN", companyName: "SharkNinja, Inc." }],
   ["ninja", { ticker: "SN", companyName: "SharkNinja, Inc." }],
-  ["vitamix", { ticker: "VOO", companyName: "Vanguard S&P 500 ETF" }],
   ["peloton", { ticker: "PTON", companyName: "Peloton Interactive" }],
   ["hasbro", { ticker: "HAS", companyName: "Hasbro, Inc." }],
   ["mattel", { ticker: "MAT", companyName: "Mattel, Inc." }],
@@ -138,8 +155,13 @@ const BRAND_KEYWORD_MAP: Array<[string, TickerEntry]> = [
   ["canon", { ticker: "CAJPY", companyName: "Canon Inc." }],
   ["nikon", { ticker: "NINOY", companyName: "Nikon Corporation" }],
   ["beats", { ticker: "AAPL", companyName: "Apple Inc." }],
-  ["dyson", { ticker: "VOO", companyName: "Vanguard S&P 500 ETF" }],
-  ["anker", { ticker: "VOO", companyName: "Vanguard S&P 500 ETF" }],
+  ["titan", { ticker: "TITAN.NS", companyName: "Titan Company Limited" }],
+  ["fastrack", { ticker: "TITAN.NS", companyName: "Titan Company Limited" }],
+  ["havells", { ticker: "HAVELLS.NS", companyName: "Havells India Limited" }],
+  ["voltas", { ticker: "VOLTAS.NS", companyName: "Voltas Limited" }],
+  ["bajaj", { ticker: "BAJAJFINSV.NS", companyName: "Bajaj Group" }],
+  ["dabur", { ticker: "DABUR.NS", companyName: "Dabur India Limited" }],
+  ["nykaa", { ticker: "NYKAA.NS", companyName: "FSN E-Commerce (Nykaa)" }],
 ];
 
 /**
@@ -165,7 +187,6 @@ function matchBrandText(text: string): TickerEntry | null {
   if (!cleaned) return null;
 
   for (const [keyword, entry] of BRAND_KEYWORD_MAP) {
-    // Match exact or whole-word inclusion to avoid partial false hits
     const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const regex = new RegExp(`(?:^|\\b)${escaped}(?:\\b|$)`, "i");
     if (regex.test(cleaned)) {
@@ -180,7 +201,6 @@ function matchRetailerDomain(domain: string): TickerEntry | null {
   if (RETAILER_DOMAIN_MAP[normalized]) {
     return RETAILER_DOMAIN_MAP[normalized];
   }
-  // Check suffix match (e.g. smile.amazon.com -> amazon.com)
   for (const [knownDomain, entry] of Object.entries(RETAILER_DOMAIN_MAP)) {
     if (normalized.endsWith(`.${knownDomain}`)) {
       return entry;
@@ -201,7 +221,6 @@ export function resolveTicker(params: {
   retailerDomain: string;
   fallbackTicker?: string;
 }): TickerMatch {
-  // Tier 1a: Explicit brand name
   if (params.brand) {
     const brandHit = matchBrandText(params.brand);
     if (brandHit && brandHit.ticker !== "VOO") {
@@ -212,7 +231,6 @@ export function resolveTicker(params: {
     }
   }
 
-  // Tier 1b: Infer brand from product title if not matched explicitly
   if (params.title) {
     const titleHit = matchBrandText(params.title);
     if (titleHit && titleHit.ticker !== "VOO") {
@@ -223,7 +241,6 @@ export function resolveTicker(params: {
     }
   }
 
-  // Tier 2: Retailer domain
   const retailerHit = matchRetailerDomain(params.retailerDomain);
   if (retailerHit) {
     return {
@@ -232,7 +249,6 @@ export function resolveTicker(params: {
     };
   }
 
-  // Tier 3: Index ETF fallback
   const fallback = (params.fallbackTicker || DEFAULT_INDEX_TICKER.ticker).toUpperCase();
   return {
     ticker: fallback,
