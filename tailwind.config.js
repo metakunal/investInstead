@@ -4,17 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        emerald: {
-          950: "#022c22",
+        fare: {
+          canvas: "#f4f5f0",
+          rail: "#eaede6",
+          tint: "#e8efe9",
+          ink: "#131815",
+          muted: "#444d46",
+          rule: "#c8cfc4",
+          pine: "#0d5c3d",
+          cobalt: "#1d4ed8",
+          crimson: "#991b1b",
         },
       },
       fontFamily: {
         sans: [
-          "Inter",
+          "ui-sans-serif",
+          "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
           "Segoe UI",
-          "Roboto",
           "sans-serif",
         ],
       },

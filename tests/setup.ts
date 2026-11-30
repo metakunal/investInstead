@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 
-const memoryStorage: Record<string, unknown> = {};
+export const memoryStorage: Record<string, unknown> = {};
 
 vi.mock("webextension-polyfill", () => {
   return {
@@ -11,6 +11,10 @@ vi.mock("webextension-polyfill", () => {
           set: vi.fn(async (obj: Record<string, unknown>) => {
             Object.assign(memoryStorage, obj);
           }),
+        },
+        onChanged: {
+          addListener: vi.fn(),
+          removeListener: vi.fn(),
         },
       },
       runtime: {

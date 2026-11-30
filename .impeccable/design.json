@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T16:00:00Z",
+  "title": "Design System: Invest Instead",
+  "extensions": {
+    "colorMeta": {
+      "fare-pine": {
+        "role": "primary",
+        "displayName": "Signal Pine",
+        "canonical": "#0d5c3d",
+        "tonalRamp": [
+          "#041f14",
+          "#073121",
+          "#09442d",
+          "#0d5c3d",
+          "#197551",
+          "#36926c",
+          "#7dc0a1",
+          "#e8efe9"
+        ]
+      },
+      "fare-pine-deep": {
+        "role": "primary",
+        "displayName": "Deep Signal Pine",
+        "canonical": "#09442d",
+        "tonalRamp": [
+          "#03180f",
+          "#06281a",
+          "#09442d",
+          "#0d5c3d",
+          "#197551",
+          "#36926c",
+          "#7dc0a1",
+          "#e8efe9"
+        ]
+      },
+      "fare-tint": {
+        "role": "primary",
+        "displayName": "Pine Tint",
+        "canonical": "#e8efe9",
+        "tonalRamp": [
+          "#09442d",
+          "#0d5c3d",
+          "#246d4f",
+          "#498d6f",
+          "#7bb297",
+          "#aed3c0",
+          "#d1e5da",
+          "#e8efe9"
+        ]
+      },
+      "signal-mint": {
+        "role": "primary",
+        "displayName": "Signal Mint",
+        "canonical": "#86efac",
+        "tonalRamp": [
+          "#052e16",
+          "#0b4a26",
+          "#146c3a",
+          "#1f9151",
+          "#36b86e",
+          "#5bd78f",
+          "#86efac",
+          "#dcfce7"
+        ]
+      },
+      "fare-cobalt": {
+        "role": "secondary",
+        "displayName": "Timetable Cobalt",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#0e1f56",
+          "#142d7c",
+          "#193ca6",
+          "#1d4ed8",
+          "#3b6ce8",
+          "#6791f0",
+          "#a0bdf7",
+          "#e6eeff"
+        ]
+      },
+      "fare-crimson": {
+        "role": "tertiary",
+        "displayName": "Alert Crimson",
+        "canonical": "#991b1b",
+        "tonalRamp": [
+          "#450a0a",
+          "#661111",
+          "#7f1d1d",
+          "#991b1b",
+          "#b92d2d",
+          "#d85454",
+          "#ee9595",
+          "#fef2f2"
+        ]
+      },
+      "alert-tint": {
+        "role": "tertiary",
+        "displayName": "Alert Tint",
+        "canonical": "#fef2f2",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#c53b3b",
+          "#df6c6c",
+          "#f0a4a4",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "fare-canvas": {
+        "role": "neutral",
+        "displayName": "Bone Enamel",
+        "canonical": "#f4f5f0",
+        "tonalRamp": [
+          "#131815",
+          "#2d342f",
+          "#4c554e",
+          "#707a71",
+          "#97a096",
+          "#bcc3b8",
+          "#dfe4da",
+          "#f4f5f0"
+        ]
+      },
+      "fare-rail": {
+        "role": "neutral",
+        "displayName": "Fare Rail",
+        "canonical": "#eaede6",
+        "tonalRamp": [
+          "#131815",
+          "#2d342f",
+          "#4c554e",
+          "#707a71",
+          "#97a096",
+          "#bcc3b8",
+          "#d7ddd2",
+          "#eaede6"
+        ]
+      },
+      "fare-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#131815",
+        "tonalRamp": [
+          "#131815",
+          "#1d2420",
+          "#2f3932",
+          "#444d46",
+          "#69736b",
+          "#9aa396",
+          "#c8cfc4",
+          "#f4f5f0"
+        ]
+      },
+      "fare-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "canonical": "#444d46",
+        "tonalRamp": [
+          "#131815",
+          "#222924",
+          "#323a34",
+          "#444d46",
+          "#687269",
+          "#929b91",
+          "#c2c9c2",
+          "#eaede6"
+        ]
+      },
+      "fare-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#c8cfc4",
+        "tonalRamp": [
+          "#1d2420",
+          "#363f38",
+          "#545e56",
+          "#768077",
+          "#9aa396",
+          "#b4bcb0",
+          "#c8cfc4",
+          "#eef1eb"
+        ]
+      },
+      "rail-stone": {
+        "role": "neutral",
+        "displayName": "Rail Stone",
+        "canonical": "#9aa396",
+        "tonalRamp": [
+          "#1d2420",
+          "#363f38",
+          "#545e56",
+          "#768077",
+          "#9aa396",
+          "#b4bcb0",
+          "#d0d6cc",
+          "#eaede6"
+        ]
+      },
+      "rail-hover": {
+        "role": "neutral",
+        "displayName": "Rail Hover Wash",
+        "canonical": "#dfe4da",
+        "tonalRamp": [
+          "#131815",
+          "#2d342f",
+          "#4c554e",
+          "#707a71",
+          "#97a096",
+          "#b9c1b5",
+          "#ced5ca",
+          "#dfe4da"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Fare Total",
+        "purpose": "Popup summary rail hero figures (Skipped Spend and 10-Year Value)."
+      },
+      "headline": {
+        "displayName": "Horizon Figure",
+        "purpose": "3-column timetable projections (Today, +5 Years, +10 Years) inside the expanded schedule card."
+      },
+      "title": {
+        "displayName": "Plaque Title",
+        "purpose": "Popup brand header and schedule card ticker heading."
+      },
+      "body": {
+        "displayName": "Ledger & Fact Copy",
+        "purpose": "Ledger entry titles, share/rate facts, 5-year historical anchor, buttons, and inline pill text."
+      },
+      "label": {
+        "displayName": "Timetable Micro-Label",
+        "purpose": "Uppercase column headers, status toggles, match-source plaques, and station-code ticker plates."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pill-plaque-rim",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05), 0 0 0 1px rgba(200, 207, 196, 0.7)",
+        "purpose": "Crisp rim separation for the inline two-part fare pill and loading pill on arbitrary merchant sites."
+      },
+      {
+        "name": "schedule-card-lift",
+        "value": "0 14px 32px rgba(19, 24, 21, 0.16)",
+        "purpose": "Grounded carbon drop shadow under the open 360px floating schedule card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fare-plaque-reveal",
+        "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrance animation for the expanded 360px schedule card (disabled under prefers-reduced-motion: reduce)."
+      },
+      {
+        "name": "state-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Color and chevron rotation transitions on interactive pills, buttons, and toggles (disabled via motion-reduce)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "popup-compact",
+        "value": "420px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Inline Fare Pill",
+      "kind": "chip",
+      "refersTo": "pill-fare",
+      "description": "Flush two-part tag injected beside merchant prices showing fractional shares and 10-year projection.",
+      "html": "<button type=\"button\" class=\"ds-pill-fare\" aria-expanded=\"false\" aria-haspopup=\"dialog\"><span class=\"ds-pill-fare-left\">4.120 SONY</span><span class=\"ds-pill-fare-right\"><span class=\"ds-pill-fare-value\">+10Y → $903</span><svg aria-hidden=\"true\" class=\"ds-pill-chevron\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></span></button>",
+      "css": ".ds-pill-fare { display: inline-flex; align-items: stretch; max-width: 100%; overflow: hidden; border-radius: 3px; border: 1px solid var(--fare-ink, #131815); background: var(--fare-canvas, #f4f5f0); color: var(--fare-ink, #131815); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 12px; line-height: 16px; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05), 0 0 0 1px rgba(200, 207, 196, 0.7); cursor: pointer; padding: 0; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-pill-fare:hover { background: var(--fare-rail, #eaede6); } .ds-pill-fare:focus-visible { outline: 2px solid var(--fare-cobalt, #1d4ed8); outline-offset: 0; } .ds-pill-fare-left { display: inline-flex; align-items: center; background: var(--fare-ink, #131815); color: var(--fare-canvas, #f4f5f0); padding: 4px 8px; font-weight: 700; letter-spacing: 0.025em; font-variant-numeric: tabular-nums; } .ds-pill-fare-right { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-pill-fare-value { color: var(--fare-pine, #0d5c3d); } .ds-pill-chevron { width: 14px; height: 14px; flex-shrink: 0; color: var(--fare-ink-muted, #444d46); }"
+    },
+    {
+      "name": "Expanded Schedule Card",
+      "kind": "card",
+      "refersTo": "card-schedule",
+      "description": "360px ruled 3-column fare timetable comparing Today, +5 Years, and +10 Years with 5-year historical context.",
+      "html": "<div class=\"ds-card-schedule\" role=\"dialog\" aria-modal=\"false\"><div class=\"ds-card-head\"><div><div class=\"ds-card-title-row\"><h2 class=\"ds-card-ticker\">SONY</h2><span class=\"ds-plate-ticker\">BRAND STOCK</span></div><p class=\"ds-card-company\">Sony Group Corporation</p></div><button type=\"button\" class=\"ds-card-close\" aria-label=\"Close opportunity cost card\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button></div><div class=\"ds-card-grid\"><div class=\"ds-card-cell\"><div class=\"ds-cell-label\">Today</div><div class=\"ds-cell-val\">$349</div></div><div class=\"ds-card-cell\"><div class=\"ds-cell-label\">+5 Years</div><div class=\"ds-cell-val\">$561</div></div><div class=\"ds-card-cell ds-card-cell-pine\"><div class=\"ds-cell-label ds-cell-label-pine\">+10 Years</div><div class=\"ds-cell-val ds-cell-val-pine\">$903</div></div></div><div class=\"ds-card-fact\"><span><strong>4.120</strong> shares <span class=\"ds-muted\">@ $84.71/sh</span></span><span class=\"ds-muted\">Est. 10.0%/yr</span></div><div class=\"ds-card-cta-wrap\"><button type=\"button\" class=\"ds-btn-primary\">Skip Purchase &amp; Save $349</button></div></div>",
+      "css": ".ds-card-schedule { width: 360px; max-width: 100%; border-radius: 4px; border: 1.5px solid var(--fare-ink, #131815); background: var(--fare-canvas, #f4f5f0); color: var(--fare-ink, #131815); box-shadow: 0 14px 32px rgba(19, 24, 21, 0.16); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; overflow: hidden; } .ds-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--fare-rule, #c8cfc4); background: var(--fare-rail, #eaede6); padding: 12px 16px; } .ds-card-title-row { display: flex; align-items: center; gap: 8px; } .ds-card-ticker { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: -0.025em; } .ds-plate-ticker { border-radius: 2px; background: var(--fare-ink, #131815); color: #ffffff; padding: 2px 8px; font-size: 11px; line-height: 15px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; } .ds-card-company { margin: 2px 0 0; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--fare-ink-muted, #444d46); } .ds-card-close { border: none; background: transparent; border-radius: 3px; padding: 6px; color: var(--fare-ink-muted, #444d46); cursor: pointer; } .ds-card-close:hover { background: #dfe4da; color: var(--fare-ink, #131815); } .ds-card-close:focus-visible { outline: 2px solid var(--fare-cobalt, #1d4ed8); } .ds-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--fare-rule, #c8cfc4); font-variant-numeric: tabular-nums; } .ds-card-cell { padding: 12px 14px; border-right: 1px solid var(--fare-rule, #c8cfc4); } .ds-card-cell-pine { border-right: none; background: var(--fare-tint-pine, #e8efe9); } .ds-cell-label { font-size: 11px; line-height: 15px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--fare-ink-muted, #444d46); } .ds-cell-label-pine { color: var(--fare-pine, #0d5c3d); } .ds-cell-val { margin-top: 4px; font-size: 18px; line-height: 22px; font-weight: 700; } .ds-cell-val-pine { font-weight: 800; color: var(--fare-pine, #0d5c3d); } .ds-card-fact { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--fare-rule, #c8cfc4); padding: 10px 16px; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; } .ds-muted { color: var(--fare-ink-muted, #444d46); } .ds-card-cta-wrap { padding: 16px; } .ds-btn-primary { width: 100%; border: none; border-radius: 3px; background: var(--fare-pine, #0d5c3d); color: #ffffff; padding: 10px 12px; font-size: 12px; line-height: 16px; font-weight: 700; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: #09442d; } .ds-btn-primary:focus-visible { outline: 2px solid var(--fare-cobalt, #1d4ed8); }"
+    },
+    {
+      "name": "Primary Save Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Signal Pine action committing a skipped retail purchase to the local Piggy Bank ledger.",
+      "html": "<button type=\"button\" class=\"ds-btn-save\">Skip Purchase &amp; Save $349</button>",
+      "css": ".ds-btn-save { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 3px; background: var(--fare-pine, #0d5c3d); color: #ffffff; padding: 10px 12px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 12px; line-height: 16px; font-weight: 700; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-save:hover { background: #09442d; } .ds-btn-save:focus-visible { outline: 2px solid var(--fare-cobalt, #1d4ed8); outline-offset: 0; } .ds-btn-save:disabled { opacity: 0.7; cursor: default; }"
+    },
+    {
+      "name": "Saved Confirmation Button",
+      "kind": "button",
+      "refersTo": "button-saved",
+      "description": "Confirmed post-save button state displaying a Signal Pine border on Pine Tint surface.",
+      "html": "<button type=\"button\" class=\"ds-btn-saved\" disabled><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg>Saved $349 to Piggy Bank</button>",
+      "css": ".ds-btn-saved { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; border-radius: 3px; border: 1px solid var(--fare-pine, #0d5c3d); background: var(--fare-tint-pine, #e8efe9); color: var(--fare-pine, #0d5c3d); padding: 10px 12px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 12px; line-height: 16px; font-weight: 700; cursor: default; }"
+    },
+    {
+      "name": "Header Status Toggle",
+      "kind": "button",
+      "refersTo": "button-status-active",
+      "description": "Active/Paused toggle inside the carbon popup header bar with a live phosphor dot.",
+      "html": "<button type=\"button\" class=\"ds-toggle-status\" aria-pressed=\"true\"><span aria-hidden=\"true\" class=\"ds-toggle-dot\"></span>Active</button>",
+      "css": ".ds-toggle-status { display: inline-flex; align-items: center; gap: 6px; border: none; border-radius: 2px; background: var(--fare-pine, #0d5c3d); color: #ffffff; padding: 6px 10px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 11px; line-height: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-toggle-status:hover { background: #09442d; } .ds-toggle-status:focus-visible { outline: 2px solid #86efac; outline-offset: 0; } .ds-toggle-status[aria-pressed=\"false\"] { border: 1px solid #5b655e; background: #262e29; color: #e5e9e2; } .ds-toggle-status[aria-pressed=\"false\"]:hover { color: #ffffff; } .ds-toggle-dot { width: 8px; height: 8px; border-radius: 9999px; background: #86efac; } .ds-toggle-status[aria-pressed=\"false\"] .ds-toggle-dot { background: #9aa396; }"
+    },
+    {
+      "name": "Station-Code Ticker Plate",
+      "kind": "chip",
+      "refersTo": "plate-ticker",
+      "description": "50px fixed-width ticker badge distinguishing direct stock matches (Carbon Ink) from benchmark ETFs (Timetable Cobalt).",
+      "html": "<div class=\"ds-plate-row\"><span class=\"ds-plate-stock\">SONY</span><span class=\"ds-plate-etf\">VOO</span></div>",
+      "css": ".ds-plate-row { display: inline-flex; gap: 8px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-plate-stock, .ds-plate-etf { width: 50px; flex-shrink: 0; border-radius: 2px; padding: 2px 0; text-align: center; font-size: 11px; line-height: 15px; font-weight: 700; letter-spacing: 0.05em; color: #ffffff; } .ds-plate-stock { background: var(--fare-ink, #131815); } .ds-plate-etf { background: var(--fare-cobalt, #1d4ed8); }"
+    },
+    {
+      "name": "Benchmark ETF Select",
+      "kind": "input",
+      "refersTo": "select-benchmark",
+      "description": "Pinned footer selector for choosing the default market ETF fallback (VOO, QQQ, VTI).",
+      "html": "<select class=\"ds-select-etf\" aria-label=\"Benchmark ETF\"><option value=\"VOO\">VOO (S&amp;P 500)</option><option value=\"QQQ\">QQQ (Nasdaq 100)</option><option value=\"VTI\">VTI (Total Market)</option></select>",
+      "css": ".ds-select-etf { border-radius: 3px; border: 1px solid var(--fare-ink, #131815); background: var(--fare-canvas, #f4f5f0); color: var(--fare-ink, #131815); padding: 6px 10px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; cursor: pointer; } .ds-select-etf:focus-visible { outline: 2px solid var(--fare-cobalt, #1d4ed8); outline-offset: 0; } .ds-select-etf:disabled { opacity: 0.6; }"
+    },
+    {
+      "name": "Ledger Entry Row",
+      "kind": "custom",
+      "refersTo": "row-ledger",
+      "description": "Ruled two-line Piggy Bank ledger entry with aligned 58px gutter, tabular numerals, store link, and remove action.",
+      "html": "<div class=\"ds-ledger-item\"><div class=\"ds-ledger-top\"><div class=\"ds-ledger-left\"><span class=\"ds-ledger-plate\">AAPL</span><span class=\"ds-ledger-title\">AirPods Pro (2nd Gen)</span></div><span class=\"ds-ledger-price\">$249</span></div><div class=\"ds-ledger-bottom\"><span class=\"ds-ledger-meta\">1.083 sh · Today</span><div class=\"ds-ledger-right\"><span class=\"ds-ledger-10y\">→ $645</span><a href=\"#\" class=\"ds-ledger-icon-btn\" aria-label=\"Visit store page\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg></a><button type=\"button\" class=\"ds-ledger-icon-btn ds-ledger-remove\" aria-label=\"Remove from Piggy Bank\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/></svg></button></div></div></div>",
+      "css": ".ds-ledger-item { width: 348px; padding: 10px 0; border-bottom: 1px solid var(--fare-rule, #c8cfc4); background: var(--fare-canvas, #f4f5f0); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-variant-numeric: tabular-nums; } .ds-ledger-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .ds-ledger-left { display: flex; min-width: 0; flex: 1; align-items: baseline; gap: 8px; } .ds-ledger-plate { width: 50px; flex-shrink: 0; border-radius: 2px; background: var(--fare-ink, #131815); color: #ffffff; padding: 2px 0; text-align: center; font-size: 11px; line-height: 15px; font-weight: 700; letter-spacing: 0.05em; } .ds-ledger-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--fare-ink, #131815); } .ds-ledger-price { flex-shrink: 0; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--fare-ink, #131815); } .ds-ledger-bottom { margin-top: 4px; padding-left: 58px; display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ds-ledger-meta { font-size: 12px; line-height: 16px; color: var(--fare-ink-muted, #444d46); } .ds-ledger-right { display: flex; align-items: center; gap: 6px; } .ds-ledger-10y { font-size: 12px; line-height: 16px; font-weight: 700; color: var(--fare-pine, #0d5c3d); } .ds-ledger-icon-btn { display: inline-flex; align-items: center; justify-content: center; border: none; background: transparent; border-radius: 2px; padding: 6px; color: var(--fare-ink-muted, #444d46); cursor: pointer; text-decoration: none; } .ds-ledger-icon-btn:hover { background: var(--fare-rail, #eaede6); color: var(--fare-ink, #131815); } .ds-ledger-remove:hover { background: #fef2f2; color: var(--fare-crimson, #991b1b); } .ds-ledger-icon-btn:focus-visible { outline: 2px solid var(--fare-cobalt, #1d4ed8); } .ds-ledger-remove:focus-visible { outline: 2px solid var(--fare-crimson, #991b1b); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Civic Fare Timetable",
+    "overview": "Invest Instead turns everyday online retail prices into an immediate, quiet moment of financial comparison modeled after Swiss civic transit fare boards and enameled schedule plaques. Whether injected beside a price tag on a storefront or opened inside the 380px Piggy Bank toolbar popup, the interface presents fractional shares, 5-year historical context, and 10-year compounding projections as crisp, ruled timetable entries rather than dark-mode fintech cards or gamified crypto widgets.\n\nEvery surface relies on high-contrast matte bone enamel, cool secondary fare rails, and 1px hairline graphite dividers to pack dense numerical information into compact spaces without visual noise. Hierarchy comes from tabular numeric alignment, reversed carbon ink station plates, and disciplined color reservation: Signal Pine marks compounding growth and saving actions, while Timetable Cobalt identifies benchmark ETFs and keyboard focus rings.\n\nThe design system intentionally avoids external font requests, gradient fills, ambient glow halos, and soft multi-layer card stacks so that both the popup and the Shadow DOM content script load instantaneously, resist merchant CSS overrides, and keep browsing strictly local with zero third-party requests.",
+    "keyCharacteristics": [
+      "Matte bone enamel canvas (`#f4f5f0`) stepped against fare rail (`#eaede6`) and pine-tinted (`#e8efe9`) comparison cells.",
+      "Crisp 2px–4px square-shouldered plaque geometry bounded by 1px hairline rules (`#c8cfc4`) or 1px–1.5px carbon ink borders (`#131815`).",
+      "Strict `tabular-nums` alignment across every currency, share count, rate, and date readout.",
+      "Zero external asset or webfont dependencies; icons use inline Lucide SVGs, a 24x24 stepped-column SVG mark, and build-time RGBA PNGs."
+    ],
+    "rules": [
+      {
+        "name": "The Two-Signal Accent Rule",
+        "body": "Saturated color is strictly partitioned: Signal Pine (`#0d5c3d`) means money compounded or saved, and Timetable Cobalt (`#1d4ed8`) means market benchmark ETF or keyboard focus. Never swap their meanings or introduce decorative third accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single-Emphasis Column Rule",
+        "body": "In multi-column fare comparisons (`Today | +5 Years | +10 Years` and `Skipped Spend | 10-Year Value`), only the terminal 10-year column receives the Pine Tint (`#e8efe9`) surface fill and Signal Pine (`#0d5c3d`) numerals. Earlier columns remain neutral bone or fare rail.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Lock Rule",
+        "body": "Every monetary total, share count, annual rate, multiplier, and date readout must set `tabular-nums` so vertical columns in the summary rail, 3-column timetable, and scrolled ledger align digit-for-digit.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sub-12px Micro-Label Ceiling",
+        "body": "Uppercase `11px` labels (`tracking-wider`, `700` weight) are reserved exclusively for short column headers, station-code ticker plates, and status badges; full sentences and prose never drop below `12px` (`text-xs`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Host-Immune Pixel Rule",
+        "body": "All injected Shadow DOM styles must resolve to literal `px` units at build time beneath `:host { all: initial; }` so third-party storefront `html` font-size hacks never distort badge proportions.",
+        "section": "layout"
+      },
+      {
+        "name": "The Aligned Ledger Gutter Rule",
+        "body": "In the Piggy Bank ledger list, secondary row metadata (`shares · date` and `→ 10Y value`) must indent `58px` (`50px` ticker plate + `8px` gap) so item titles and details form a clean left rail.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-Popup Rule",
+        "body": "The toolbar popup uses zero box shadows; surface separation comes strictly from background color shifts and `1px` `#c8cfc4` rules.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Glow Overlay Rule",
+        "body": "Injected overlays may use neutral carbon elevation (`rgba(19, 24, 21, 0.16)`) to separate from host storefronts, never colored glow halos or soft blur cards.",
+        "section": "elevation"
+      },
+      {
+        "name": "The 2–4px Plaque Window Rule",
+        "body": "Interactive controls, badges, and cards stay strictly between `2px` and `4px` border-radius; full capsule pills (`rounded-full`) are prohibited on buttons, tags, and containers.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do apply `tabular-nums` to every price, share fraction, annual percentage, multiplier, and date readout so ledger and timetable columns align vertically.",
+      "Do isolate all injected content-script styles inside `:host { all: initial; }` and convert `rem` units to `px` via `postcss.config.js` so host storefronts cannot distort typography or spacing.",
+      "Do keep corners within `2px`–`4px` across plaques, buttons, inputs, and cards (reserving `rounded-full` strictly for `8px` status dots).",
+      "Do pair every icon-only button and external link with `aria-hidden=\"true\"` on the SVG and descriptive `aria-label` + `title` attributes on the interactive control.",
+      "Do include `motion-reduce:transition-none` / `motion-reduce:animate-none` and `@media (prefers-reduced-motion: reduce)` fallbacks on every animated surface.",
+      "Do differentiate benchmark ETFs (`VOO`, `QQQ`, `VTI`) with Timetable Cobalt (`#1d4ed8`) plates and brand/retailer stocks with Carbon Ink (`#131815`) plates."
+    ],
+    "donts": [
+      "Don't add box shadows or blurred glass backdrops to the toolbar popup; keep the popup flat and divide sections with `1px` `#c8cfc4` hairline rules.",
+      "Don't load external web fonts, CDN icons, or remote images inside the popup or content UI; keep all assets bundled and local.",
+      "Don't apply colored glow halos around badges, inputs, or focus states; use crisp `1px`–`1.5px` `#131815` borders and `2px` `focus-visible` rings (`#1d4ed8`, `#86efac`, or `#991b1b`).",
+      "Don't tint the `Today` or `+5 Years` comparison cells green; reserve `#e8efe9` and `#0d5c3d` prominence for the `+10 Years` / `10-Year Value` column and Save actions.",
+      "Don't replace square-shouldered `2px`–`4px` plaques with capsule pills (`rounded-full`) or large rounded fintech cards (`>= 8px`)."
+    ]
+  }
+}

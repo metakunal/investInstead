@@ -2,11 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --fare-canvas: #f4f5f0;
+  --fare-rail: #eaede6;
+  --fare-tint-pine: #e8efe9;
+  --fare-ink: #131815;
+  --fare-ink-muted: #444d46;
+  --fare-rule: #c8cfc4;
+  --fare-pine: #0d5c3d;
+  --fare-cobalt: #1d4ed8;
+  --fare-crimson: #991b1b;
+}
+
+html,
 body {
   width: 380px;
+  min-width: 380px;
   min-height: 460px;
+  max-height: 580px;
   margin: 0;
-  background-color: #020617;
-  color: #f8fafc;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  background-color: var(--fare-canvas);
+  color: var(--fare-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+::selection {
+  background-color: rgba(13, 92, 61, 0.2);
+  color: #131815;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9aa396 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--fare-rail);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #9aa396;
+  border-radius: 2px;
 }

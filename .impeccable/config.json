@@ -1,3 +1,36 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "brag-output/composition/index.html"
+        ],
+        "createdAt": "2026-11-29T15:46:38.936Z",
+        "reason": "faithful UI fixture: 2px #c8cfc4 column dividers reproduce OpportunityBadge.tsx and App.tsx grid cells"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "brag-output-2026-11-29-213558/composition/index.html"
+        ],
+        "createdAt": "2026-11-29T16:11:38.558Z",
+        "reason": "1920x1080 video title slide (false positive from web landing-page heuristic); 74px scale is intentional for video legibility"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "brag-output-2026-11-29-213558/composition/index.html"
+        ],
+        "createdAt": "2026-11-29T16:11:38.571Z",
+        "reason": "Hyperframes deterministic font resolver maps system-ui/Helvetica/Arial to Inter for reproducible headless video rendering"
+      }
+    ]
+  }
 }

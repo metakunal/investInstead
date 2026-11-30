@@ -1,5 +1,7 @@
 import {
+  CurrencySummary,
   OpportunityCalculation,
+  SavedPurchase,
   StockQuoteData,
   TickerMatchSource,
 } from "./types";
@@ -94,21 +96,67 @@ export function calculateOpportunityCost(params: {
 }
 
 export function formatCurrency(amount: number, currency = "USD"): string {
-  const locale = currency === "INR" ? "en-IN" : "en-US";
+  const safeAmount = Number.isFinite(amount) ? amount : 0;
+  const safeCurrency = (currency || "USD").trim().toUpperCase() || "USD";
+  const locale = safeCurrency === "INR" ? "en-IN" : "en-US";
   try {
     return new Intl.NumberFormat(locale, {
       style: "currency",
-      currency,
-      maximumFractionDigits: amount >= 1000 ? 0 : 2,
-    }).format(amount);
+      currency: safeCurrency,
+      maximumFractionDigits: Math.abs(safeAmount) >= 1000 ? 0 : 2,
+    }).format(safeAmount);
   } catch {
-    const sym = currency === "INR" ? "₹" : "$";
-    return `${sym}${amount.toFixed(amount >= 1000 ? 0 : 2)}`;
+    const sym = safeCurrency === "INR" ? "₹" : safeCurrency === "USD" ? "$" : `${safeCurrency} `;
+    return `${sym}${safeAmount.toFixed(Math.abs(safeAmount) >= 1000 ? 0 : 2)}`;
   }
 }
 
 export function formatShares(shares: number): string {
+  if (!Number.isFinite(shares) || shares < 0) return "0.0000";
   if (shares >= 10) return shares.toFixed(2);
   if (shares >= 1) return shares.toFixed(3);
   return shares.toFixed(4);
+}
+
+/**
+ * Aggregates saved purchases per currency without mixing values across currencies.
+ * Preserves order of first appearance (most recent item's currency first).
+ */
+export function summarizePiggyBankByCurrency(
+  items: SavedPurchase[],
+): CurrencySummary[] {
+  const groups = new Map<
+    string,
+    { totalSaved: number; totalProjected10Y: number; itemCount: number }
+  >();
+
+  for (const item of items) {
+    if (
+      !item ||
+      !Number.isFinite(item.price) ||
+      item.price <= 0 ||
+      !Number.isFinite(item.projected10Y) ||
+      item.projected10Y < 0
+    ) {
+      continue;
+    }
+    const currency = (item.currency || "USD").trim().toUpperCase() || "USD";
+    const existing = groups.get(currency) ?? {
+      totalSaved: 0,
+      totalProjected10Y: 0,
+      itemCount: 0,
+    };
+    existing.totalSaved += item.price;
+    existing.totalProjected10Y += item.projected10Y;
+    existing.itemCount += 1;
+    groups.set(currency, existing);
+  }
+
+  return Array.from(groups.entries()).map(([currency, stats]) => ({
+    currency,
+    totalSaved: stats.totalSaved,
+    totalProjected10Y: stats.totalProjected10Y,
+    itemCount: stats.itemCount,
+    multiplier: stats.totalSaved > 0 ? stats.totalProjected10Y / stats.totalSaved : 0,
+  }));
 }

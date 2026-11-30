@@ -29,7 +29,7 @@ function makeChunk(type, data) {
 }
 
 /**
- * Generates a crisp emerald/dark-slate growth-chart PNG icon without native deps.
+ * Generates a crisp carbon & signal-pine stepped-column PNG icon without native deps.
  */
 function createPngIcon(size) {
   const raw = Buffer.alloc(size * (size * 4 + 1));
@@ -42,11 +42,12 @@ function createPngIcon(size) {
     raw[rowStart] = 0; // filter type None
     for (let x = 0; x < size; x++) {
       const px = rowStart + 1 + x * 4;
-      // Rounded square mask
-      const dx = Math.max(0, Math.abs(x - cx + 0.5) - (radius - size * 0.18));
-      const dy = Math.max(0, Math.abs(y - cy + 0.5) - (radius - size * 0.18));
+      // Square-shouldered plaque mask
+      const cornerR = size * 0.1;
+      const dx = Math.max(0, Math.abs(x - cx + 0.5) - (radius - cornerR));
+      const dy = Math.max(0, Math.abs(y - cy + 0.5) - (radius - cornerR));
       const cornerDist = Math.hypot(dx, dy);
-      const inside = cornerDist <= size * 0.18;
+      const inside = cornerDist <= cornerR;
 
       if (!inside) {
         raw[px] = 0;
@@ -56,40 +57,32 @@ function createPngIcon(size) {
         continue;
       }
 
-      // Background dark slate gradient (#0f172a -> #064e3b)
-      const t = (x + y) / (2 * size);
-      let r = Math.round(15 * (1 - t) + 6 * t);
-      let g = Math.round(23 * (1 - t) + 78 * t);
-      let b = Math.round(42 * (1 - t) + 59 * t);
-
-      // Draw rising trend line (#34d399)
-      const nx = x / size;
       const ny = y / size;
-      // Piecewise trend line: (0.22, 0.70) -> (0.44, 0.52) -> (0.58, 0.58) -> (0.78, 0.28)
-      const segs = [
-        [0.22, 0.7, 0.44, 0.52],
-        [0.44, 0.52, 0.58, 0.58],
-        [0.58, 0.58, 0.78, 0.28],
-      ];
-      let minDist = 999;
-      for (const [x1, y1, x2, y2] of segs) {
-        const vx = x2 - x1;
-        const vy = y2 - y1;
-        const wx = nx - x1;
-        const wy = ny - y1;
-        const len2 = vx * vx + vy * vy;
-        const proj = Math.max(0, Math.min(1, (wx * vx + wy * vy) / len2));
-        const d = Math.hypot(nx - (x1 + proj * vx), ny - (y1 + proj * vy));
-        if (d < minDist) minDist = d;
+      const nx = x / size;
+      // Carbon enamel plate (#131815) with signal-pine footer band (#0d5c3d)
+      let r = 19;
+      let g = 24;
+      let b = 21;
+
+      if (ny > 0.78) {
+        r = 13;
+        g = 92;
+        b = 61;
       }
 
-      // Arrowhead dot at (0.78, 0.28)
-      const dotDist = Math.hypot(nx - 0.78, ny - 0.28);
+      // Three stepped fare columns (Now -> +5y -> +10y)
+      const inCol1 = nx >= 0.22 && nx <= 0.34 && ny >= 0.52 && ny <= 0.7;
+      const inCol2 = nx >= 0.44 && nx <= 0.56 && ny >= 0.38 && ny <= 0.7;
+      const inCol3 = nx >= 0.66 && nx <= 0.78 && ny >= 0.22 && ny <= 0.7;
 
-      if (minDist < 0.055 || dotDist < 0.075) {
-        r = 52;
-        g = 211;
-        b = 153;
+      if (inCol1 || inCol2) {
+        r = 244;
+        g = 245;
+        b = 240;
+      } else if (inCol3) {
+        r = 134;
+        g = 239;
+        b = 172;
       }
 
       raw[px] = r;

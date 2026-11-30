@@ -5,6 +5,7 @@ import {
   clearPiggyBank,
   getPiggyBank,
   getSettings,
+  isPurchaseSaved,
   removeSavedPurchase,
   updateSettings,
 } from "../shared/storage";
@@ -26,6 +27,14 @@ async function handleMessage(
         }
 
         const product = message.payload;
+        if (
+          !product ||
+          !Number.isFinite(product.price) ||
+          product.price <= 0
+        ) {
+          return { ok: false, error: "Invalid product price" };
+        }
+
         const match = resolveTicker({
           brand: product.brand,
           title: product.title,
@@ -33,7 +42,10 @@ async function handleMessage(
           fallbackTicker: settings.defaultFallbackTicker,
         });
 
-        const stock = await getStockQuoteData(match.ticker, match.companyName);
+        const [stock, savedItems] = await Promise.all([
+          getStockQuoteData(match.ticker, match.companyName),
+          getPiggyBank(),
+        ]);
         const fxRate = await getExchangeRate(stock.currency, product.currency);
 
         const calculation = calculateOpportunityCost({
@@ -42,6 +54,11 @@ async function handleMessage(
           fxRateToProductCurrency: fxRate,
           stock,
           matchedVia: match.matchedVia,
+        });
+        calculation.alreadySaved = isPurchaseSaved(savedItems, {
+          url: product.url,
+          price: product.price,
+          ticker: match.ticker,
         });
 
         return { ok: true, data: calculation };

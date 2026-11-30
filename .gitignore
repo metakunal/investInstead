@@ -1,10 +1,14 @@
 # Dependencies
 node_modules/
 
-# Build outputs
+# Build outputs & release archives
 dist/
 dist-firefox/
+*.zip
 *.local
+
+# Brag video outputs
+brag-output*/
 
 # Logs & caches
 npm-debug.log*
@@ -35,3 +39,4 @@ Thumbs.db
 .impeccable/live/sessions/
 .impeccable/critique/*
 !.impeccable/critique/ignore.md
+brag-output*/

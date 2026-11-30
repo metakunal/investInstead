@@ -3,6 +3,9 @@ import {
   calculateCAGR,
   calculateFutureValue,
   calculateOpportunityCost,
+  formatCurrency,
+  formatShares,
+  summarizePiggyBankByCurrency,
 } from "../src/shared/finance";
 
 describe("finance calculations", () => {
@@ -103,5 +106,70 @@ describe("finance calculations", () => {
     expect(res.projectionRate).toBe(0.28);
     expect(res.projectionRateAdjusted).toBe(true);
     expect(res.future10Y).toBeCloseTo(calculateFutureValue(100, 0.28, 10), 2);
+  });
+
+  it("summarizes Piggy Bank items per currency without mixing currencies", () => {
+    const summaries = summarizePiggyBankByCurrency([
+      {
+        id: "1",
+        title: "Sony Headphones",
+        price: 300,
+        currency: "usd",
+        ticker: "SONY",
+        companyName: "Sony Group",
+        fractionalShares: 3,
+        projected10Y: 900,
+        url: "https://amazon.com/dp/1",
+        savedAt: 200,
+      },
+      {
+        id: "2",
+        title: "Nike Shoes",
+        price: 10000,
+        currency: "INR",
+        ticker: "NKE",
+        companyName: "NIKE",
+        fractionalShares: 1.2,
+        projected10Y: 20000,
+        url: "https://nike.com/in/1",
+        savedAt: 150,
+      },
+      {
+        id: "3",
+        title: "Mouse",
+        price: 100,
+        currency: "USD",
+        ticker: "LOGI",
+        companyName: "Logitech",
+        fractionalShares: 1,
+        projected10Y: 300,
+        url: "https://amazon.com/dp/2",
+        savedAt: 100,
+      },
+    ]);
+
+    expect(summaries).toEqual([
+      {
+        currency: "USD",
+        totalSaved: 400,
+        totalProjected10Y: 1200,
+        itemCount: 2,
+        multiplier: 3,
+      },
+      {
+        currency: "INR",
+        totalSaved: 10000,
+        totalProjected10Y: 20000,
+        itemCount: 1,
+        multiplier: 2,
+      },
+    ]);
+  });
+
+  it("handles non-finite numbers and invalid currency codes safely", () => {
+    expect(formatCurrency(Number.NaN, "USD")).toBe("$0.00");
+    expect(formatCurrency(125.5, "INVALID")).toBe("INVALID 125.50");
+    expect(formatShares(Number.NaN)).toBe("0.0000");
+    expect(formatShares(-2)).toBe("0.0000");
   });
 });

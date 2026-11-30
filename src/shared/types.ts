@@ -42,6 +42,15 @@ export interface OpportunityCalculation {
   future5Y: number;
   future10Y: number;
   isFallbackEstimate: boolean;
+  alreadySaved?: boolean;
+}
+
+export interface CurrencySummary {
+  currency: string;
+  totalSaved: number;
+  totalProjected10Y: number;
+  itemCount: number;
+  multiplier: number;
 }
 
 export interface SavedPurchase {
