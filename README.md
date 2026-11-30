@@ -1,25 +1,54 @@
 # Invest Instead — Browser Extension
 
-A browser-agnostic Manifest V3 extension (built with **Vite + React + TypeScript + Tailwind CSS + Shadow DOM + `webextension-polyfill`**) that visualizes the **investment opportunity cost** of everyday online purchases.
+See what everyday online purchases could become if invested in the company's stock or an index ETF instead.  
+**100% local · zero servers · works on Chrome, Brave, Edge, Arc, and Firefox.**
+
+---
+
+## Install in 30 Seconds (No Store Account Needed)
+
+You do **not** need Node.js or Git to install the extension—just download the ZIP from the [v1.0.0 Release](https://github.com/metakunal/investInstead/releases/tag/v1.0.0).
+
+### Chrome / Brave / Edge / Arc / Opera
+1. Download **[invest-instead-chrome.zip](https://github.com/metakunal/investInstead/releases/download/v1.0.0/invest-instead-chrome.zip)** from the [v1.0.0 Release](https://github.com/metakunal/investInstead/releases/tag/v1.0.0).
+2. **Unzip** the downloaded file into a permanent folder (e.g. `Documents/invest-instead-chrome/`).  
+   *(Keep this folder—do not delete it after installing.)*
+3. Open your browser's extensions page:
+   - **Chrome:** `chrome://extensions`
+   - **Brave:** `brave://extensions`
+   - **Edge:** `edge://extensions`
+   - **Arc:** `arc://extensions`
+4. Turn on **Developer mode** (toggle in the top-right corner).
+5. Click **Load unpacked** and select the unzipped folder containing `manifest.json`.
+6. Pin **Invest Instead** from the puzzle-piece icon in your toolbar, then browse Amazon, Apple, Nike, or any storefront!
+
+### Firefox
+1. Download **[invest-instead-firefox.zip](https://github.com/metakunal/investInstead/releases/download/v1.0.0/invest-instead-firefox.zip)** from the [v1.0.0 Release](https://github.com/metakunal/investInstead/releases/tag/v1.0.0) and unzip it.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on...** and select `manifest.json` inside the unzipped folder.
+   *(Note: Firefox temporary add-ons unload when the browser restarts; for permanent 1-click install, sign an `.xpi` via Mozilla AMO "On your own".)*
+
+---
 
 ## Features
 
 - **Dual Opportunity Cost**:
-  - **Fractional Shares**: Shows exactly how many shares of the company's stock the purchase price buys right now.
+  - **Fractional Shares**: Shows how many shares of the company's stock the product price buys today.
   - **5-Year Historical Anchor ("What If")**: Shows what that money would be worth today if invested 5 years ago.
-  - **Future Compounding**: Fixed 5-year and 10-year projections based on historical CAGR (normalized to a 7%–28% grounded band).
+  - **Future Compounding**: Fixed 5-year and 10-year projections based on historical CAGR (normalized to a `7%`–`28%` grounded band).
 - **Smart 3-Tier Ticker Matching**:
-  1. **Brand Stock** (e.g., Sony headphones on Amazon $\rightarrow$ `SONY`)
+  1. **Brand Stock** (e.g., Sony headphones on Amazon $\rightarrow$ `SONY`, Nike shoes $\rightarrow$ `NKE`)
   2. **Retailer Stock** (e.g., unbranded item on Amazon $\rightarrow$ `AMZN`)
   3. **Index Benchmark Fallback** (e.g., independent store $\rightarrow$ `VOO` / `QQQ` / `VTI`)
-- **Hybrid Site Detection**:
-  - Dedicated parsers for **Amazon** and **Apple**.
-  - Universal **Schema.org / JSON-LD** and **OpenGraph** fallback for other e-commerce websites.
-- **Shadow DOM Isolation**: Inline price badge and expandable card render inside a Shadow DOM root so host website CSS never interferes.
-- **Gamified Piggy Bank Dashboard**: Click **"Skip Purchase & Save"** on any item to log the savings locally (`browser.storage.local`) and watch your cumulative 10-year projected portfolio grow inside the toolbar popup.
-- **Zero Server Cost**: Background worker queries public Yahoo Finance endpoints with a 6-hour local cache and offline baseline fallback.
+- **Multi-Currency Support**: Automatically converts regional storefront prices (e.g. `INR ₹`, `GBP £`, `EUR €`) using live Yahoo Finance FX rates.
+- **Hybrid Site Detection**: Dedicated parsers for **Amazon** (`.com`, `.in`, `.co.uk`, etc.), **Apple**, and **Nike**, plus universal **Schema.org / JSON-LD** (`Product` & `ProductGroup`) and **OpenGraph** fallbacks.
+- **Shadow DOM Isolation**: Inline badge and timetable plaque render inside an isolated Shadow DOM root so host site styles never interfere.
+- **Gamified Piggy Bank Ledger**: Click **Skip Purchase & Save** to record avoided impulse buys in `browser.storage.local` and track cumulative 10-year projected value inside the popup.
+- **Privacy First**: See [PRIVACY.md](./PRIVACY.md). All saved items stay in local browser storage; only stock ticker symbols are queried from public Yahoo Finance endpoints.
 
-## Build & Load
+---
+
+## Build from Source
 
 ```bash
 # Install dependencies
@@ -28,18 +57,9 @@ npm install
 # Run unit tests
 npm test
 
-# Build for Chrome, Brave, Edge, Arc, Opera (outputs to dist/)
+# Build for Chrome / Brave / Edge / Arc (outputs to dist/)
 npm run build
 
 # Build for Firefox (outputs to dist-firefox/)
 npm run build:firefox
 ```
-
-### Load in Chromium (Chrome / Brave / Edge / Arc)
-1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select the `dist/` folder.
-
-### Load in Firefox
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on...** and select `dist-firefox/manifest.json`.
