@@ -124,6 +124,7 @@ function extractOfferPrice(
 function findVisiblePriceAnchor(
   doc: Document,
   fallbackCurrency: string,
+  expectedPrice?: number,
 ): Element | null {
   for (const selector of GENERIC_PRICE_ANCHOR_SELECTORS) {
     const candidates = doc.querySelectorAll(selector);
@@ -134,6 +135,29 @@ function findVisiblePriceAnchor(
       }
     }
   }
+
+  // Fallback for sites with obfuscated CSS classes (e.g. Flipkart React Native Web):
+  // locate the largest visible leaf node whose parsed price matches JSON-LD's price.
+  if (typeof expectedPrice === "number" && expectedPrice > 0) {
+    const candidates = doc.querySelectorAll("span, div, p, strong, b");
+    for (const el of candidates) {
+      if (!isElementVisible(el)) continue;
+      if (el.closest("del, s, strike, script, style")) continue;
+      const text = el.textContent?.replace(/\s+/g, " ").trim() || "";
+      if (!text || text.length > 28) continue;
+      if (
+        el.children.length > 0 &&
+        Array.from(el.children).some((c) => c.textContent?.trim() === text)
+      ) {
+        continue;
+      }
+      const parsed = parsePriceText(text, fallbackCurrency);
+      if (parsed && Math.abs(parsed.price - expectedPrice) < 0.01) {
+        return el;
+      }
+    }
+  }
+
   return null;
 }
 
@@ -161,7 +185,11 @@ export function parseGenericProduct(
           ? productNode.brand
           : productNode.brand?.name || null;
 
-      const anchorElement = findVisiblePriceAnchor(doc, offerPrice.currency);
+      const anchorElement = findVisiblePriceAnchor(
+        doc,
+        offerPrice.currency,
+        offerPrice.price,
+      );
       return {
         product: {
           title: (productNode.name || doc.title || "Product").trim(),

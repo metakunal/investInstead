@@ -16,6 +16,7 @@ const HOST_ATTR = "data-wwd-host";
 
 let activeRoot: Root | null = null;
 let activeHost: HTMLElement | null = null;
+let portalHost: HTMLElement | null = null;
 let lastSignature = "";
 let lastUrl = window.location.href;
 let debounceTimer: number | null = null;
@@ -30,11 +31,36 @@ function cleanupExisting() {
     activeHost.parentNode.removeChild(activeHost);
   }
   activeHost = null;
+  if (portalHost && portalHost.parentNode) {
+    portalHost.parentNode.removeChild(portalHost);
+  }
+  portalHost = null;
+}
+
+function createPortalMount(): HTMLElement {
+  const host = document.createElement("div");
+  host.setAttribute(HOST_ATTR, "true");
+  host.style.position = "fixed";
+  host.style.inset = "0";
+  host.style.pointerEvents = "none";
+  host.style.zIndex = "2147483647";
+
+  const shadow = host.attachShadow({ mode: "open" });
+  const styleEl = document.createElement("style");
+  styleEl.textContent = contentCss;
+  shadow.appendChild(styleEl);
+
+  const mountNode = document.createElement("div");
+  shadow.appendChild(mountNode);
+
+  (document.body || document.documentElement).appendChild(host);
+  portalHost = host;
+  return mountNode;
 }
 
 function mountShadowElement(
   anchorElement: Element | null,
-  node: React.ReactNode,
+  renderNode: (portalContainer: HTMLElement) => React.ReactNode,
 ) {
   cleanupExisting();
 
@@ -58,9 +84,12 @@ function mountShadowElement(
     document.body.appendChild(host);
   }
 
+  const portalContainer = createPortalMount();
   activeHost = host;
   activeRoot = createRoot(mountNode);
-  activeRoot.render(<React.StrictMode>{node}</React.StrictMode>);
+  activeRoot.render(
+    <React.StrictMode>{renderNode(portalContainer)}</React.StrictMode>,
+  );
 }
 
 async function saveToPiggyBank(
@@ -115,18 +144,20 @@ async function scanAndMount() {
         showedLoading = true;
         mountShadowElement(
           parsed.anchorElement,
-          <span
-            aria-busy="true"
-            className="ms-2 inline-flex items-stretch overflow-hidden rounded-[3px] border border-[#131815] bg-[#f4f5f0] text-xs font-medium text-[#131815] shadow-sm ring-1 ring-[#c8cfc4]/70"
-          >
-            <span className="bg-[#131815] px-2 py-1 font-bold tracking-wide text-[#f4f5f0]">
-              II
+          () => (
+            <span
+              aria-busy="true"
+              className="ms-2 inline-flex items-stretch overflow-hidden rounded-[3px] border border-[#131815] bg-[#f4f5f0] text-xs font-medium text-[#131815] shadow-sm ring-1 ring-[#c8cfc4]/70"
+            >
+              <span className="bg-[#131815] px-2 py-1 font-bold tracking-wide text-[#f4f5f0]">
+                II
+              </span>
+              <span className="flex items-center gap-1.5 px-2.5 py-1">
+                <span className="h-2 w-2 rounded-full bg-[#0d5c3d] animate-pulse motion-reduce:animate-none" />
+                Checking quote…
+              </span>
             </span>
-            <span className="flex items-center gap-1.5 px-2.5 py-1">
-              <span className="h-2 w-2 rounded-full bg-[#0d5c3d] animate-pulse motion-reduce:animate-none" />
-              Checking quote…
-            </span>
-          </span>,
+          ),
         );
       }, 180);
     }
@@ -157,12 +188,15 @@ async function scanAndMount() {
     lastSignature = signature;
     mountShadowElement(
       parsed.anchorElement,
-      <OpportunityBadge
-        product={parsed.product}
-        calculation={response.data}
-        floating={!parsed.anchorElement}
-        onSaveToPiggyBank={saveToPiggyBank}
-      />,
+      (portalContainer) => (
+        <OpportunityBadge
+          product={parsed.product}
+          calculation={response.data!}
+          floating={!parsed.anchorElement}
+          portalContainer={portalContainer}
+          onSaveToPiggyBank={saveToPiggyBank}
+        />
+      ),
     );
   } finally {
     if (loadingTimer !== null) {

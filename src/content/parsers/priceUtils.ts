@@ -16,6 +16,13 @@ const CURRENCY_SYMBOL_PATTERNS: Array<[RegExp, string]> = [
   [/\$/, "USD"],
 ];
 
+// Matches a number immediately following a currency token (prevents grabbing "40" from "-40% $119.95")
+const CURRENCY_ADJACENT_PRICE_REGEX =
+  /(?:US\$|CA\$|C\$|A\$|Rs\.?|INR|USD|GBP|EUR|CAD|AUD|JPY|[₹$£€¥])\s*(\d+(?:[\s,]\d{2,3})*(?:[.,]\d+)?|\d+(?:[.,]\d+)?)/i;
+
+const GENERIC_NUMBER_REGEX =
+  /(\d+(?:[\s,]\d{2,3})*(?:[.,]\d+)?|\d+(?:[.,]\d+)?)/;
+
 export function inferCurrencyFromDomain(hostname: string): string {
   const domain = normalizeDomain(hostname);
   if (domain.endsWith(".in")) return "INR";
@@ -37,35 +44,13 @@ export function inferCurrencyFromDomain(hostname: string): string {
   return "USD";
 }
 
-/**
- * Extracts a numeric price and ISO currency code from messy storefront text.
- * Supports:
- * - US ($1,299.99)
- * - India (₹54,990, ₹1,24,990, MRP : ₹ 10 795.00, Rs. 2,499)
- * - UK (£89.99)
- * - EU (€199,99)
- */
-export function parsePriceText(
-  raw: string | null | undefined,
-  fallbackCurrency = "USD",
-): ParsedPrice | null {
-  if (!raw) return null;
-  const text = raw.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
-  if (!text) return null;
+export function hasExplicitCurrencyToken(raw: string | null | undefined): boolean {
+  if (!raw) return false;
+  return CURRENCY_SYMBOL_PATTERNS.some(([pattern]) => pattern.test(raw));
+}
 
-  let currency = fallbackCurrency;
-  for (const [pattern, code] of CURRENCY_SYMBOL_PATTERNS) {
-    if (pattern.test(text)) {
-      currency = code;
-      break;
-    }
-  }
-
-  // Match numbers with commas, dots, or space thousands separators (e.g. "10 795.00")
-  const match = text.match(/(\d+(?:[\s,]\d{2,3})*(?:[.,]\d+)?|\d+(?:[.,]\d+)?)/);
-  if (!match) return null;
-
-  let numStr = match[1].replace(/\s+/g, "");
+function normalizeNumericString(rawNum: string): number | null {
+  let numStr = rawNum.replace(/\s+/g, "");
   const lastComma = numStr.lastIndexOf(",");
   const lastDot = numStr.lastIndexOf(".");
 
@@ -86,6 +71,41 @@ export function parsePriceText(
 
   const price = Number.parseFloat(numStr);
   if (!Number.isFinite(price) || price <= 0) return null;
+  return price;
+}
+
+/**
+ * Extracts a numeric price and ISO currency code from messy storefront text.
+ * Prioritizes numbers directly attached to a currency symbol so discount badges
+ * like "-40% $119.95" resolve to 119.95 instead of 40.
+ */
+export function parsePriceText(
+  raw: string | null | undefined,
+  fallbackCurrency = "USD",
+): ParsedPrice | null {
+  if (!raw) return null;
+  const text = raw.replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  if (!text) return null;
+
+  let currency = fallbackCurrency;
+  for (const [pattern, code] of CURRENCY_SYMBOL_PATTERNS) {
+    if (pattern.test(text)) {
+      currency = code;
+      break;
+    }
+  }
+
+  const adjacentMatch = text.match(CURRENCY_ADJACENT_PRICE_REGEX);
+  if (adjacentMatch) {
+    const price = normalizeNumericString(adjacentMatch[1]);
+    if (price !== null) return { price, currency };
+  }
+
+  const fallbackMatch = text.match(GENERIC_NUMBER_REGEX);
+  if (!fallbackMatch) return null;
+
+  const price = normalizeNumericString(fallbackMatch[1]);
+  if (price === null) return null;
 
   return { price, currency };
 }
@@ -96,7 +116,7 @@ export function parsePriceText(
  */
 export function isElementVisible(el: Element | null): boolean {
   if (!el) return false;
-  if (el.closest(".aok-hidden, [hidden], .visuallyhidden, .sr-only")) {
+  if (el.closest(".aok-hidden, [hidden], .visuallyhidden, .sr-only, .screen-reader-text")) {
     return false;
   }
 
@@ -117,6 +137,20 @@ export function isElementVisible(el: Element | null): boolean {
     }
   }
   return true;
+}
+
+export function isStrikethrough(el: Element): boolean {
+  if (el.closest("del, s, strike")) return true;
+  if (el instanceof HTMLElement) {
+    const win = el.ownerDocument.defaultView;
+    if (win) {
+      const style = win.getComputedStyle(el);
+      if (style.textDecorationLine?.includes("line-through")) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 export function findFirstVisibleElement(

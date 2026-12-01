@@ -452,6 +452,66 @@ describe("UI hardening", () => {
     expect(document.activeElement).toBe(pillBtn);
   });
 
+  it("portals open OpportunityBadge dialog into portalContainer to escape clipped/transformed ancestors", async () => {
+    const portalTarget = document.createElement("div");
+    document.body.appendChild(portalTarget);
+    container.style.overflow = "hidden";
+    container.style.transform = "translateY(-10px)";
+
+    const product = {
+      title: "Footox Shoes",
+      price: 702,
+      currency: "INR",
+      brand: null,
+      retailerDomain: "flipkart.com",
+      url: "https://www.flipkart.com/footox-shoes/p/itm1",
+    };
+    const calc = {
+      price: 702,
+      currency: "INR",
+      ticker: "WMT",
+      companyName: "Walmart Inc.",
+      matchedVia: "retailer" as const,
+      currentSharePrice: 8000,
+      fractionalShares: 0.0877,
+      historicalAnchor5Y: 1200,
+      historicalGainPct: 71,
+      cagr5Year: 0.11,
+      projectionRate: 0.11,
+      projectionRateAdjusted: false,
+      future5Y: 1183,
+      future10Y: 1993,
+      isFallbackEstimate: false,
+    };
+
+    try {
+      await act(async () => {
+        root.render(
+          React.createElement(OpportunityBadge, {
+            product,
+            calculation: calc,
+            portalContainer: portalTarget,
+            onSaveToPiggyBank: vi.fn().mockResolvedValue([]),
+          }),
+        );
+      });
+
+      const pillBtn = container.querySelector("button")!;
+      await act(async () => {
+        pillBtn.click();
+      });
+      await flushEffects();
+
+      // Dialog must render inside portalTarget, NOT inside clipped `container`
+      expect(container.querySelector('[role="dialog"]')).toBeNull();
+      const portaledDialog = portalTarget.querySelector('[role="dialog"]') as HTMLElement;
+      expect(portaledDialog).toBeTruthy();
+      expect(portaledDialog.textContent).toContain("Skip Purchase & Save ₹702");
+    } finally {
+      portalTarget.remove();
+    }
+  });
+
   it("supports accessible labels and undo after single-item removal in App", async () => {
     const item = {
       id: "item-1",
