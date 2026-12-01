@@ -7,10 +7,10 @@ See what everyday online purchases could become if invested in the company's sto
 
 ## Install in 30 Seconds (No Store Account Needed)
 
-You do **not** need Node.js or Git to install the extension—just download the ZIP from the [v1.0.0 Release](https://github.com/metakunal/investInstead/releases/tag/v1.0.0).
+You do **not** need Node.js or Git to install the extension—just download the ZIP from the [Latest Release](https://github.com/metakunal/investInstead/releases/latest).
 
 ### Chrome / Brave / Edge / Arc / Opera
-1. Download **[invest-instead-chrome.zip](https://github.com/metakunal/investInstead/releases/download/v1.0.0/invest-instead-chrome.zip)** from the [v1.0.0 Release](https://github.com/metakunal/investInstead/releases/tag/v1.0.0).
+1. Download **[invest-instead-chrome.zip](https://github.com/metakunal/investInstead/releases/latest/download/invest-instead-chrome.zip)** from the [Latest Release](https://github.com/metakunal/investInstead/releases/latest).
 2. **Unzip** the downloaded file into a permanent folder (e.g. `Documents/invest-instead-chrome/`).  
    *(Keep this folder—do not delete it after installing.)*
 3. Open your browser's extensions page:
@@ -20,10 +20,10 @@ You do **not** need Node.js or Git to install the extension—just download the 
    - **Arc:** `arc://extensions`
 4. Turn on **Developer mode** (toggle in the top-right corner).
 5. Click **Load unpacked** and select the unzipped folder containing `manifest.json`.
-6. Pin **Invest Instead** from the puzzle-piece icon in your toolbar, then browse Amazon, Apple, Nike, or any storefront!
+6. Pin **Invest Instead** from the puzzle-piece icon in your toolbar, then browse Amazon, Apple, Nike, Flipkart, or any storefront!
 
 ### Firefox
-1. Download **[invest-instead-firefox.zip](https://github.com/metakunal/investInstead/releases/download/v1.0.0/invest-instead-firefox.zip)** from the [v1.0.0 Release](https://github.com/metakunal/investInstead/releases/tag/v1.0.0) and unzip it.
+1. Download **[invest-instead-firefox.zip](https://github.com/metakunal/investInstead/releases/latest/download/invest-instead-firefox.zip)** from the [Latest Release](https://github.com/metakunal/investInstead/releases/latest) and unzip it.
 2. Open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on...** and select `manifest.json` inside the unzipped folder.
    *(Note: Firefox temporary add-ons unload when the browser restarts; for permanent 1-click install, sign an `.xpi` via Mozilla AMO "On your own".)*

@@ -1,6 +1,6 @@
 {
   "name": "wwd-invest-instead",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Browser-agnostic extension showing the investment opportunity cost of everyday purchases.",
   "type": "module",
